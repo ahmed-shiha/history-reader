@@ -1,15 +1,13 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 
 // Save & restore window scroll position per page key.
-// Saves every 500 ms while scrolling, restores on mount after a short delay
-// (to let the page finish rendering before jumping).
 
 const PREFIX = 'scroll-pos:'
 
-function save(key: string) {
+function save(key: string, y: number) {
   try {
-    localStorage.setItem(PREFIX + key, String(Math.round(window.scrollY)))
+    localStorage.setItem(PREFIX + key, String(y))
   } catch {}
 }
 
@@ -23,31 +21,49 @@ function load(key: string): number {
 }
 
 export function useScrollRestore(key: string) {
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
   useEffect(() => {
-    // Restore after a tick so the DOM is fully painted
-    const restoreTimer = setTimeout(() => {
+    const path = window.location.pathname
+    let ready = false
+    let cancelled = false
+    let pending: number | null = null
+    let timer: ReturnType<typeof setTimeout> | undefined
+
+    // Restore after the page is painted and fonts have settled the layout
+    const restoreTimer = setTimeout(async () => {
+      await document.fonts?.ready
+      if (cancelled) return
       const saved = load(key)
-      if (saved > 0) {
+      if (saved > 0 && !window.location.hash) {
         window.scrollTo({ top: saved, behavior: 'instant' })
       }
+      ready = true
     }, 120)
 
-    // Save on scroll with 500 ms debounce
+    const flush = () => {
+      clearTimeout(timer)
+      if (pending !== null) save(key, pending)
+      pending = null
+    }
+
     function onScroll() {
-      if (timerRef.current) clearTimeout(timerRef.current)
-      timerRef.current = setTimeout(() => save(key), 500)
+      // The router scrolls to top while leaving; that must not overwrite the position
+      if (!ready || window.location.pathname !== path) return
+      pending = Math.round(window.scrollY)
+      clearTimeout(timer)
+      timer = setTimeout(flush, 300)
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', flush)
 
     return () => {
+      cancelled = true
       clearTimeout(restoreTimer)
-      if (timerRef.current) clearTimeout(timerRef.current)
       window.removeEventListener('scroll', onScroll)
-      // Save immediately on unmount (navigation away)
-      save(key)
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', flush)
+      flush()
     }
   }, [key])
 }
