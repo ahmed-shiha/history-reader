@@ -25,6 +25,8 @@ CREATE TABLE IF NOT EXISTS notes (
   -- Character offset where the selection ends within the article body (nullable)
   char_end      INTEGER,
 
+  color         TEXT        NOT NULL DEFAULT 'amber',
+
   -- Timestamp of when the note was first created
   created_at    TIMESTAMPTZ DEFAULT NOW(),
 
@@ -73,3 +75,26 @@ CREATE POLICY "Allow all"
   FOR ALL
   USING (true)
   WITH CHECK (true);
+
+-- ============================================================
+-- Reading progress (stats page and read mark)
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS reading_progress (
+  id            UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
+  date          DATE        NOT NULL,
+  book_slug     TEXT        NOT NULL,
+  chapter_slug  TEXT        NOT NULL,
+  book_title    TEXT        NOT NULL DEFAULT '',
+  chapter_title TEXT        NOT NULL DEFAULT '',
+  words_read    INTEGER     NOT NULL DEFAULT 0,
+  scroll_pct    REAL        NOT NULL DEFAULT 0,
+  char_offset   INTEGER     NOT NULL DEFAULT 0,
+  total_chars   INTEGER     NOT NULL DEFAULT 0,
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (date, book_slug, chapter_slug)
+);
+
+ALTER TABLE reading_progress ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Allow all" ON reading_progress FOR ALL USING (true) WITH CHECK (true);
