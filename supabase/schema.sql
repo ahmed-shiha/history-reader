@@ -98,3 +98,18 @@ CREATE TABLE IF NOT EXISTS reading_progress (
 ALTER TABLE reading_progress ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Allow all" ON reading_progress FOR ALL USING (true) WITH CHECK (true);
+
+-- ============================================================
+-- Last reading position, shared between devices
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS reading_positions (
+  page_key    TEXT        PRIMARY KEY,
+  char_offset INTEGER     NOT NULL,
+  scroll_y    INTEGER     NOT NULL,
+  updated_at  TIMESTAMPTZ NOT NULL
+);
+
+ALTER TABLE reading_positions ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Allow all" ON reading_positions FOR ALL USING (true) WITH CHECK (true);

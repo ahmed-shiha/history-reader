@@ -43,9 +43,9 @@ export default function ChapterClient({
   children,
 }: ChapterClientProps) {
   const noteKey = chapterNoteKey(bookSlug, chapterSlug)
-  useScrollRestore(`book:${bookSlug}/${chapterSlug}`)
   const { notes, addNote, deleteNote, updateNote } = useNotes(noteKey)
   const contentRef = useRef<HTMLDivElement>(null)
+  useScrollRestore(noteKey, contentRef)
 
   const { markerPct, markerWords } = useReadMark({
     bookSlug,

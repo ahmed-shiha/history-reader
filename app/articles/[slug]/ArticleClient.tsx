@@ -40,9 +40,9 @@ export default function ArticleClient({
   meta,
   children,
 }: ArticleClientProps) {
-  useScrollRestore(`article:${slug}`)
   const { notes, addNote, deleteNote, updateNote } = useNotes(slug)
   const articleRef = useRef<HTMLDivElement>(null)
+  useScrollRestore(`article:${slug}`, articleRef)
   const [activeNoteId, setActiveNoteId] = useState<string | null>(null)
   const [modalState, setModalState] = useState<ModalState>({
     isOpen: false,
