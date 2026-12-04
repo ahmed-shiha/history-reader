@@ -5,6 +5,7 @@ import './globals.css'
 import 'katex/dist/katex.min.css'
 import ThemeToggle from '@/components/ThemeToggle'
 import ReadingTimer from '@/components/ReadingTimer'
+import UnderlineSync from '@/components/UnderlineSync'
 
 const tajawal = Tajawal({
   subsets: ['arabic', 'latin'],
@@ -35,25 +36,31 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-paper text-ink font-tajawal">
         <nav className="sticky top-0 z-50 bg-surface/80 backdrop-blur border-b border-rule">
-          <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+          <div className="max-w-4xl mx-auto px-2 sm:px-4 h-14 flex items-center justify-between">
             <Link
               href="/"
-              className="text-lg font-bold text-ink hover:text-greek transition-colors"
+              className="text-sm sm:text-lg font-bold text-ink hover:text-greek transition-colors whitespace-nowrap"
             >
               مكتبة القراءة
             </Link>
             <div className="flex items-center gap-1">
               <Link
                 href="/books"
-                className="text-sm text-ink-mid hover:text-greek transition-colors px-3 py-1.5 rounded-md hover:bg-greek-light"
+                className="text-xs sm:text-sm text-ink-mid hover:text-greek transition-colors px-1.5 sm:px-3 py-1.5 rounded-md hover:bg-greek-light"
               >
                 الكتب
               </Link>
               <Link
                 href="/notes"
-                className="text-sm text-ink-mid hover:text-greek transition-colors px-3 py-1.5 rounded-md hover:bg-greek-light"
+                className="text-xs sm:text-sm text-ink-mid hover:text-greek transition-colors px-1.5 sm:px-3 py-1.5 rounded-md hover:bg-greek-light"
               >
                 الملاحظات
+              </Link>
+              <Link
+                href="/underlines"
+                className="text-xs sm:text-sm text-ink-mid hover:text-greek transition-colors px-1.5 sm:px-3 py-1.5 rounded-md hover:bg-greek-light"
+              >
+                الخطوط
               </Link>
               <ReadingTimer />
               <ThemeToggle />
@@ -61,6 +68,7 @@ export default function RootLayout({
           </div>
         </nav>
         <main>{children}</main>
+        <UnderlineSync />
       </body>
     </html>
   )

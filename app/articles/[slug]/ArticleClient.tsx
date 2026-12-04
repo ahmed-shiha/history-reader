@@ -7,6 +7,7 @@ import SelectionPopup from '@/components/SelectionPopup'
 import NoteModal from '@/components/NoteModal'
 import ArticleHighlighter from '@/components/ArticleHighlighter'
 import NotesSidebar from '@/components/NotesSidebar'
+import FreehandUnderline from '@/components/FreehandUnderline'
 
 interface ArticleClientProps {
   slug: string
@@ -204,12 +205,11 @@ export default function ArticleClient({
           </header>
 
           {/* Article body */}
-          <div
-            ref={articleRef}
-            className="article-prose"
-            dir="rtl"
-          >
-            {children}
+          <div className="relative">
+            <div ref={articleRef} className="article-prose" dir="rtl">
+              {children}
+            </div>
+            <FreehandUnderline pageKey={slug} pageTitle={meta.title} contentRef={articleRef} />
           </div>
 
           {/* Selection popup — fixed-position, floats above selected text */}

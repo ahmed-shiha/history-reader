@@ -79,6 +79,9 @@ export function useReadMark({
     }
 
     const onClick = (e: MouseEvent) => {
+      // Pen and eraser taps must not move the read mark
+      if (el.dataset.pen) return
+
       // Ignore if pointer moved significantly (selection drag)
       if (Math.abs(e.clientX - startX) > 6 || Math.abs(e.clientY - startY) > 6) return
 
