@@ -1,0 +1,308 @@
+---
+slug: chapter-1
+title: "خطة الكورس الشامل: هندسة الغلاف التشغيلي للوكلاء"
+book_title: "Agentic Harness Engineering"
+book_slug: agentic-harness-course
+author: ""
+description: ""
+date: "2026-12-05"
+order: 1
+---
+**هيكل الكورس:** 9 دروس متكاملة تغطي أحدث أوراق `arXiv` في 2026 (من ديسمبر 2026 نزولاً إلى مطلع 2026)، مع **Matrix كاملة** و **100 مصطلح تقني وهندسي** لكل درس.
+
+---
+
+## الدرس الأول: تشريح الـ Harness — لماذا الغلاف أهم من النموذج؟
+* **الأوراق المغطاة:**
+  * `HarnessTax: How Much Does the Harness Matter for Coding Agents?` (arXiv:2612.05657)
+  * `What Makes a Harness a Harness: Necessary and Sufficient Conditions` (arXiv:2606.10106)
+  * `Harness Engineering: Anatomy, Architecture, and Evolution of 11 Systems` (arXiv:2609.00006)
+  * `Anatomy of an Agent Harness: Decisions, Invariants and Corner Cases` (arXiv:2611.19960)
+
+### Matrix الدرس الأول
+| المحور | المفهوم البحثي | التطبيق العملي (Python) | المخرج الهندسي (Deliverable) |
+|---|---|---|---|
+| **1. الحدود التشغيلية** | الشروط الضرورية والكافية للـ Harness | فصل كود النموذج عن كود الـ Runtime | مخطط معماري لـ Harness نظيف |
+| **2. ضريبة الغلاف** | قياس `HarnessTax` عبر النماذج | عزل أثر الأدوات والسياق والوكلاء الفرعيين | جدول مقارنة أداء لنموذج واحد بـ 3 أغلفة |
+| **3. الثوابت والحالات الحدية** | `Decisions, Invariants & Corner Cases` | كتابة Assertions للتحقق من ثوابت التنفيذ | ملف `invariants.py` لحماية الـ Loop |
+| **4. تشريح 11 نظاماً** | الأنماط المتكررة في الأنظمة الإنتاجية | مقارنة Claude Code و OpenHands و Codex | مصفوفة اختيار التصميم المناسب |
+
+### 100 مصطلح للدرس الأول
+**أ. المعمارية والتعريف (1–20):**
+1. Agent Harness, 2. Necessary & Sufficient Conditions, 3. HarnessTax, 4. Scaffolding vs Harness, 5. Runtime Wrapper, 6. Control Plane, 7. Execution Loop, 8. State Machine, 9. Environment Interface, 10. Tool Registry, 11. Observation Space, 12. Action Space, 13. Policy-to-Action Mapping, 14. Externalization, 15. Cognitive Offloading, 16. System Invariants, 17. Corner-Case Handling, 18. Decision Boundaries, 19. Deterministic Shell, 20. Probabilistic Core.
+
+**ب. مكونات الغلاف (21–40):**
+21. Prompt Assembly, 22. Context Injection, 23. Tool Dispatch, 24. Output Parsing, 25. Error Recovery, 26. Retry Policy, 27. Timeout Guard, 28. Token Metering, 29. Session Persistence, 30. Event Bus, 31. Hook Lifecycle, 32. Pre-Tool Hook, 33. Post-Tool Hook, 34. Stop Hook, 35. Subagent Spawner, 36. Memory Store, 37. Sandbox Bridge, 38. File-System Adapter, 39. Process Manager, 40. Telemetry Emitter.
+
+**ج. القياس والعزل (41–60):**
+41. Component Ablation, 42. Tool-Set Isolation, 43. Context-Window Isolation, 44. Subagent Contribution, 45. Cross-Model Variance, 46. Harness-Induced Gain, 47. Model-Induced Gain, 48. Cost-Accuracy Frontier, 49. Latency Overhead, 50. Token Amplification Factor, 51. Turn Efficiency, 52. Step-to-Resolution Ratio, 53. Failure Taxonomy, 54. Runtime Regression, 55. Determinism Gap, 56. State Corruption, 57. Silent Divergence, 58. Recovery Rate, 59. Idempotent Step, 60. Replayability.
+
+**د. أنماط الإنتاج (61–80):**
+61. Source-Code Anatomy, 62. Monolithic Harness, 63. Modular Harness, 64. Event-Driven Harness, 65. Graph-Based Harness, 66. CLI-Native Harness, 67. IDE-Integrated Harness, 68. Headless Runner, 69. Daemon Mode, 70. Worker Pool, 71. Plugin Architecture, 72. Skill-Loader, 73. Config-as-Code, 74. `CLAUDE.md` Contract, 75. `AGENTS.md` Spec, 76. Capability Extension, 77. Hot-Reloading Tools, 78. Versioned Harness, 79. Canary Harness, 80. Production Hardening.
+
+**هـ. المقارنة والاختيار (81–100):**
+81. OpenHands Architecture, 82. SWE-agent ACI, 83. Claude Code Loop, 84. Codex CLI Scaffold, 85. Gemini CLI Harness, 86. OpenDev Architecture, 87. Confucius Code Agent, 88. Freehand Minimalism, 89. JAZ `invoke` Primitive, 90. Agency Interposition, 91. Heavy vs Light Scaffold, 92. Model-Specific Tuning, 93. Model-Agnostic Design, 94. Abstraction Leakage, 95. Vendor Lock-in Avoidance, 96. Portability Index, 97. Maintainability Score, 98. Observability Hooks, 99. Security Perimeter, 100. Harness Maturity Model.
+
+---
+
+## الدرس الثاني: البساطة القاتلة — الدرس المرير (The Bitter Lesson) في الأغلفة
+* **الأوراق المغطاة:**
+  * `Freehand: The Bitter Lesson Comes to Agent Harnesses` (Dec 2026)
+  * `Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity` (Nov 2026)
+  * `LLM-as-Code: Agentic Programming for Agent Harness` (Nov 2026)
+
+### Matrix الدرس الثاني
+| المحور | المفهوم البحثي | التطبيق العملي (Python) | المخرج الهندسي |
+|---|---|---|---|
+| **1. القفص مقابل العكاز** | متى تعيق القواعد الصارمة النماذج الرائدة؟ | إزالة القواعد الزائدة وقياس الأداء | تقرير مقارنة: Heavy vs Minimalist |
+| **2. أداة `invoke` البدائية** | `Harness as a Language` (JAZ) | بناء حلقة تعتمد على تنفيذ كود حر | نواة وكيل في أقل من 150 سطر Python |
+| **3. البرمجة الوكيلة** | `LLM-as-Code` (فصل الحتمي عن المعرفي) | نقل الـ Control Flow من الـ LLM إلى Python | دالة Orchestrator حتمية تستدعي LLM عند الحاجة |
+| **4. ثلاثية Freehand** | `Shell + Memory + Meter` فقط | بناء Harness بثلاث أدوات فقط | نموذج أولي يعمل على Terminal-Bench |
+
+### 100 مصطلح للدرس الثاني
+**أ. فلسفة البساطة (1–20):**
+1. The Bitter Lesson, 2. Crutch vs Cage, 3. Over-Scaffolding, 4. Frontier Model Autonomy, 5. Minimalist Harness, 6. Maximal Expressivity, 7. Emergent Planning, 8. Unconstrained Tooling, 9. Prompt Bloat, 10. Rigid Compaction Trap, 11. Fixed Timeout Penalty, 12. Artificial Bottleneck, 13. General-Purpose Shell, 14. Zero-Boilerplate Agent, 15. Token Economy, 16. Runtime Reduction, 17. First-Party Harness Comparison, 18. Inductive Bias in Scaffolds, 19. Model Capability Scaling, 20. Harness Simplification.
+
+**ب. البدائيات البرمجية (21–40):**
+21. `invoke` Primitive, 22. Recursive Execution, 23. Code-as-Action, 24. Dynamic Code Generation, 25. Self-Composed Tools, 26. Ephemeral Scripting, 27. Shell-First Paradigm, 28. Memory Primitive, 29. Meter Primitive, 30. Budget-Aware Loop, 31. Unix Philosophy for Agents, 32. Composable Pipes, 33. Stdout/Stderr Feedback, 34. Exit-Code Driven Flow, 35. File-as-Interface, 36. Process Spawning, 37. Subshell Isolation, 38. Dynamic Imports, 39. Runtime Synthesis, 40. Expressive Completeness.
+
+**ج. البرمجة الوكيلة `LLM-as-Code` (41–60):**
+41. Agentic Programming, 42. Deterministic Control Flow, 43. Cognitive Subroutines, 44. Probabilistic Reasoning Node, 45. Control-Flow Inversion, 46. Structured Callbacks, 47. Type-Safe Signatures, 48. Explicit State Transitions, 49. Branching Logic in Code, 50. Loop Termination in Code, 51. Anti-Orchestration-by-Prompt, 52. Predictable Execution, 53. Unit-Testable Agent Logic, 54. Static Type Checking, 55. Contract Enforcement, 56. Exception-Driven Fallback, 57. Pure vs Impure Steps, 58. Side-Effect Isolation, 59. Functional Agent Pipelines, 60. Hybrid Determinism.
+
+**د. الأداء والتكلفة (61–80):**
+61. Wall-Clock Speedup, 62. Cost-per-Task Drop, 63. Overhead Elimination, 64. Fewer Round-Trips, 65. Reduced System Prompt Tokens, 66. Direct File Manipulation, 67. Batch Command Execution, 68. Avoiding Tool-Call Tax, 69. JSON Serialization Overhead, 70. Schema Validation Cost, 71. Context-Window Breathing Room, 72. High-Signal Observations, 73. Low-Latency Feedback, 74. Throughput Scaling, 75. Compute Efficiency, 76. Pareto Optimal Harness, 77. Diminishing Returns of Rules, 78. Ablation of Guardrails, 79. Signal Preservation, 80. Lean Execution.
+
+**هـ. المخاطر والحدود (81–100):**
+81. Unbounded Shell Risk, 82. Weak-Model Collapse, 83. Safety-Expressivity Tradeoff, 84. Guardrail Minimum Viable Set, 85. Sandbox Necessity, 86. Runaway Recursion, 87. Stack Overflow in `invoke`, 88. Infinite Script Loops, 89. Resource Exhaustion, 90. Permission Escalation, 91. Non-Deterministic Drift, 92. Reproducibility Challenges, 93. Debugging Freeform Code, 94. Auditability Loss, 95. Enterprise Compliance Gap, 96. Predictability vs Power, 97. Hybrid Minimalist Design, 98. Progressive Disclosure of Tools, 99. Adaptive Scaffolding, 100. Frontier Readiness.
+
+---
+
+## الدرس الثالث: هندسة السياق وضغط الذاكرة (`Context Engineering & Compaction`)
+* **الأوراق المغطاة:**
+  * `A Compaction Case Study for Coding-Agent Harnesses` (arXiv:2611.38421)
+  * `CTXAgent: Self-Controlled Context Management of LLM Agents` (arXiv:2610.34425)
+  * `git-harness: A Git-Native Coding Agent Harness` (arXiv:2611.40368)
+  * `Context Engineering: From Prompts to Corporate Multi-Agent Architecture` (March 2026)
+
+### Matrix الدرس الثالث
+| المحور | المفهوم البحثي | التطبيق العملي (Python) | المخرج الهندسي |
+|---|---|---|---|
+| **1. ضغط السياق** | مقارنة طرق التلخيص وأثرها على الاستمرار | بناء Compactor يحفظ المتغيرات الحرجة | دالة `compact_trajectory()` |
+| **2. الإدارة الذاتية** | `CTXAgent` (الوكيل يدير سياقه بنفسه) | إضافة أدوات `prune_context` و `pin_fact` | وكيل يتحكم في نافذة سياقه |
+| **3. الحالة في Git** | `git-harness` (تخزين الجلسة كسجلات Git) | حفظ كل خطوة كـ Git Commit / Note | محرك استرجاع جلسات مبني على Git |
+| **4. معايير الإنتاج** | الملاءمة، الكفاية، العزل، الاقتصاد، المصدر | تطبيق 5 معايير على كل رسالة سياق | أداة فحص جودة السياق |
+
+### 100 مصطلح للدرس الثالث
+**أ. هندسة السياق (1–20):**
+1. Context Engineering, 2. Context Relevance, 3. Context Sufficiency, 4. Context Isolation, 5. Context Economy, 6. Context Provenance, 7. Context Window Budgeting, 8. Attention Dilution, 9. Lost-in-the-Middle, 10. Context Poisoning, 11. Context Rot, 12. Signal-to-Noise Ratio, 13. Dynamic Context Assembly, 14. Repository-Level Context, 15. `AGENTS.md` Grounding, 16. Constraint-Driven Context, 17. Domain Interface Design, 18. Working Memory, 19. Episodic Memory, 20. Semantic Memory.
+
+**ب. ضغط وتلخيص السياق (21–40):**
+21. Context Compaction, 22. Lossy vs Lossless Compaction, 23. Compaction Loss, 24. Trajectory Continuation, 25. Rolling Summarization, 26. Hierarchical Summarization, 27. Selective Retention, 28. Critical-Fact Pinning, 29. Tool-Output Truncation, 30. Diff-Only History, 31. Error-Log Folding, 32. Anchor Preservation, 33. Post-Compaction Drift, 34. Compaction Trigger Threshold, 35. Token-Count Watermark, 36. Semantic Compression, 37. Observation Masking, 38. Stale-Turn Eviction, 39. Checkpoint Summary, 40. Reconstruction Fidelity.
+
+**ج. الإدارة الذاتية للسياق `CTXAgent` (41–60):**
+41. Self-Controlled Context, 42. Meta-Context Tools, 43. `prune` Action, 44. `archive` Action, 45. `retrieve` Action, 46. `pin` Action, 47. Context-Budget Awareness, 48. Cost-Success Tradeoff, 49. Autonomous Eviction, 50. On-Demand File Loading, 51. Lazy AST Inspection, 52. Scratchpad Externalization, 53. Context-Switching Overhead, 54. Sub-Task Context Isolation, 55. Fresh-Context-per-Iteration, 56. Context Quarantine, 57. Memory-Write Policy, 58. Memory-Read Policy, 59. Retrieval Precision, 60. Context Thrashing.
+
+**د. الحالة الأصلية في Git (`git-harness`) (61–80):**
+61. Git-Native State, 62. Session-as-Commits, 63. Git Notes for Metadata, 64. Branch-per-Attempt, 65. Worktree-per-Agent, 66. Time-Travel via `git checkout`, 67. Immutable Audit Log, 68. Diff-Based State Transition, 69. Atomic Step Commits, 70. Rollback-Safe Execution, 71. State Desynchronization, 72. Merge-Conflict Recovery, 73. Rebase-Driven Replay, 74. SHA-Pinned Context, 75. Ephemeral Staging, 76. Orphan Branch Cleanup, 77. Git-Hook Integration, 78. Distributed Session Sync, 79. Zero-DB Persistence, 80. Versioned Agent Memory.
+
+**هـ. التقييم والمقاييس (81–100):**
+81. Post-Compaction Pass Rate, 82. Token Savings Percentage, 83. Information Retention Score, 84. Hallucination After Compaction, 85. Context Utilization Curve, 86. Quadratic Cost Growth, 87. Linearized Context Cost, 88. Cache-Hit Ratio, 89. Prompt Caching Prefix, 90. KV-Cache Reuse, 91. Prefix Stability, 92. Dynamic Suffixes, 93. Multi-Turn Coherence, 94. Long-Horizon Stability, 95. Memory Leak in Prompts, 96. Context Overflow Recovery, 97. Graceful Truncation, 98. Provenance Tracking, 99. Citation Grounding, 100. Context Lifecycle Management.
+
+
+---
+
+## الدرس الرابع: التحسين الذاتي للـ Harness (`Self-Improving & Recursive Harnesses`)
+* **الأوراق المغطاة:**
+  * `Harnesses That Improve Themselves: A Unifying Framework` (arXiv:2611.22299)
+  * `Harness²: Recursive Agent Harnessing for an Open World` (arXiv:2610.14224)
+  * `HarnessFlow: MCTS-Guided Harness Optimization` (arXiv:2611.06254)
+  * `HarnessDev: Can LLMs Create and Evolve Their Own Agent Harness?` (arXiv:2609.01437)
+
+### Matrix الدرس الرابع
+| المحور | المفهوم البحثي | التطبيق العملي (Python) | المخرج الهندسي |
+|---|---|---|---|
+| **1. حلقة التطور المحكومة** | فصل أخطاء البيئة عن قصور النموذج | بناء مصنف أخطاء (Env vs Model) | وحدة `diagnose_failure()` |
+| **2. التطوير التكراري** | `Harness²` لمهام العالم المفتوح | تحديث أدوات الـ Harness مع ثبات الأوزان | حلقة ترقيع معيارية (Gated Patching) |
+| **3. البحث الشجري MCTS** | `HarnessFlow` لاختيار مكونات الـ Harness | تطبيق MCTS لاختيار أفضل أداة/سياق | محسن تلقائي لمكونات الغلاف |
+| **4. التعميم مقابل الحفظ** | تجنب `Overfitting` على مسارات التدريب | اختبار التعديلات على مهام غير مرئية | بوابة قبول تمنع التدهور |
+
+### 100 مصطلح للدرس الرابع
+**أ. التحسين الذاتي (1–20):**
+1. Self-Improving Harness, 2. Recursive Harnessing, 3. Unifying Evolution Loop, 4. Gated Patching, 5. Modular Code Evolution, 6. Trajectory Inspection, 7. Environment Bug vs Model Limit, 8. Automated Root-Cause Analysis, 9. Tool Synthesis, 10. Tool Refinement, 11. Scaffold Mutation, 12. Prompt-Scaffold Co-Evolution, 13. Offline Skill Distillation, 14. Failure-to-Rule Extraction, 15. Frozen-Weight Adaptation, 16. Open-World Generalization, 17. Practice-to-Unseen Transfer, 18. Generalization Bottleneck, 19. Overfitting to Training Traces, 20. Regression-Free Evolution.
+
+**ب. البحث والتحسين `HarnessFlow` (21–40):**
+21. Monte Carlo Tree Search (MCTS), 22. UCB1 Exploration-Exploitation, 23. Harness Search Space, 24. Component Selection Policy, 25. Execution-Guided Search, 26. Rollout Simulation, 27. Backpropagation of Reward, 28. Tree Pruning, 29. Multi-Armed Bandit Routing, 30. Bayesian Harness Tuning, 31. Evolutionary Prompting, 32. Genetic Scaffold Crossover, 33. Pareto-Frontier Search, 34. Multi-Objective Optimization, 35. Surrogate Evaluation, 36. Sample-Efficient Search, 37. Warm-Start Configurations, 38. Search Budget Allocation, 39. Early Stopping in Search, 40. Optimal Harness Discovery.
+
+**ج. تقطير الغلاف `Harness-Zero` & `CASD` (41–60):**
+41. Harness Distillation, 42. Agent-as-Harness, 43. Trajectory Mining, 44. Skill Extraction, 45. Rule Consolidation, 46. Self-Play in Code, 47. Text Harness for Black-Box Opt, 48. Synthetic Failure Generation, 49. Curriculum-Driven Evolution, 50. Difficulty-Aware Tuning, 51. Cross-Task Transfer, 52. Meta-Learning Scaffolds, 53. Zero-Shot Harness Adaptation, 54. Few-Shot Tool Calibration, 55. Dynamic Scaffolding, 56. Adaptive Retry Logic, 57. Self-Healing Prompts, 58. Automated Linter Rules, 59. Feedback-Driven Refactoring, 60. Living Spec Evolution.
+
+**د. بوابات الأمان والتقييم (61–80):**
+61. Gated Acceptance Criteria, 62. Shadow-Testing Patches, 63. Canary Harness Rollout, 64. Holdout Validation Set, 65. Regression Golden Suite, 66. Diff-Scope Restriction, 67. Immutable Core Kernel, 68. Sandboxed Self-Modification, 69. Syntax & Type Verification, 70. Rollback on Degradation, 71. Oscillation Prevention, 72. Monotonic Improvement Check, 73. Statistical Significance Gate, 74. Variance-Aware Benchmarking, 75. Cost-Adjusted Reward, 76. Safety-Preserving Evolution, 77. Audit Trail of Self-Edits, 78. Human-in-the-Loop Approval, 79. Versioned Patch History, 80. Reproducible Evolution.
+
+**هـ. المقاييس والمعايير (81–100):**
+81. `HarnessDev` Benchmark, 82. `HarnessOpt-Bench`, 83. `Doc2Harness` Long-Horizon, 84. Evolution Velocity, 85. Transfer Efficiency, 86. Patch Success Rate, 87. Self-Repair Latency, 88. Bloat Factor, 89. Complexity-to-Gain Ratio, 90. Unseen-Task Delta, 91. Catastrophic Forgetting in Rules, 92. Rule Conflict Rate, 93. Dead-Code Accumulation, 94. Harness Entropy, 95. Convergence Stability, 96. Compute-Normalized Gain, 97. Eval-Cost Overhead, 98. Stochasticity Control, 99. Seeded Determinism, 100. Autonomous Maturity Level.
+
+---
+
+## الدرس الخامس: اقتصاديات الـ Harness والتحكم في التكلفة (`Agency & Enterprise Routing`)
+* **الأوراق المغطاة:**
+  * `System Optimizations for Cost-Efficient Agent Harnesses (Agency)` (Nov 2026)
+  * `Control the Harness, Control the Cost: Routing and Governing in Enterprise` (arXiv:2609.28919)
+  * `Agentic Harness Engineering Beta: Requirement-Centered Evolution` (arXiv:2611.24924)
+
+### Matrix الدرس الخامس
+| المحور | المفهوم البحثي | التطبيق العملي (Python) | المخرج الهندسي |
+|---|---|---|---|
+| **1. منصة `Agency`** | خفض التكلفة 35% بدون تعديل الأوزان | بناء Proxy يعترض ويحذف النداءات المكررة | طبقة Interposition لتوفير التوكنز |
+| **2. توجيه النماذج** | `Model Routing & Tiering` المؤسسي | توجيه المهام البسيطة لـ Flash والثقيلة لـ Pro | موجه ديناميكي `route_model()` |
+| **3. حوكمة المؤسسة** | مفاتيح افتراضية وسقوف إنفاق | تطبيق `LiteLLM` مع حدود لكل مستأجر | لوحة تحكم تكلفة لكل عميل |
+| **4. التطور المتمركز حول المتطلبات** | `Requirement-Centered Evolution` | ربط كل تعديل في الـ Harness بمتطلب واضح | مصفوفة تتبع المتطلبات والتكلفة |
+
+### 100 مصطلح للدرس الخامس
+**أ. تحسين التكلفة `Agency` (1–20):**
+1. Harness Interposition, 2. 35% Cost Reduction, 3. Token Accumulation Profiling, 4. Redundant Call Elimination, 5. Duplicate Observation Removal, 6. Portable System Optimizations, 7. Weight-Free Efficiency, 8. Accuracy-Preserving Pruning, 9. Semantic Call Deduplication, 10. Step-Level Budgeting, 11. Token-to-Value Ratio, 12. Cost-per-Resolved-Issue, 13. Early Stopping Criteria, 14. Deadlock Cost Cutoff, 15. Circuit Breaker Budget, 16. Latency-Cost Tradeoff, 17. Speculative Execution Cost, 18. Parallelism Cost Multiplier, 19. Waste Attribution, 20. Call-Graph Profiling.
+
+**ب. التوجيه وتوزيع الأحمال (21–40):**
+21. Model Routing, 22. Model Tiering, 23. Cheap-to-Expensive Escalation, 24. Plan-vs-Execute Tiering, 25. Difficulty Classifier, 26. Unified LLM Gateway, 27. LiteLLM Proxy, 28. Fallback Chains, 29. Rate-Limit Load Balancing, 30. Multi-Provider Failover, 31. Latency-Aware Routing, 32. Cost-Aware Routing, 33. Capability-Aware Routing, 34. Cascade Inference, 35. Router Calibration, 36. Misrouting Penalty, 37. Dynamic Thresholding, 38. Batching & Queuing, 39. Async Offloading, 40. Edge-vs-Cloud Routing.
+
+**ج. حوكمة المؤسسات (41–60):**
+41. Enterprise Governance, 42. Virtual API Keys, 43. Per-Tenant Spend Limits, 44. Quota Enforcement, 45. Chargeback & Showback, 46. Budget Alerts, 47. Hard Spend Caps, 48. Soft Throttling, 49. Compliance Auditing, 50. Data Residency Controls, 51. On-Premise Inference (vLLM), 52. Hybrid Cloud Routing, 53. SLA Guarantees, 54. P95 / P99 Latency Targets, 55. Throughput Capacity Planning, 56. Concurrency Limits, 57. Fair-Share Scheduling, 58. Priority Queues, 59. Tenant Isolation, 60. Cost Anomaly Detection.
+
+**د. التخزين المؤقت والكفاءة (61–80):**
+61. Prompt Caching, 62. Prefix Caching, 63. Semantic Response Caching, 64. Tool-Result Caching, 65. AST-Cache Reuse, 66. Test-Result Memoization, 67. Incremental Compilation, 68. Delta-Only Context, 69. Streaming Cancellation, 70. Early-Exit Streaming, 71. Output Length Caps, 72. Structured Output Compression, 73. Concise Tool Schemas, 74. Lazy Schema Loading, 75. On-Demand MCP Discovery, 76. Token-Budgeted Retrieval, 77. Reranking Before Injection, 78. Compression Ratios, 79. Bandwidth Optimization, 80. Cold-Start Amortization.
+
+**هـ. المتطلبات والعائد (81–100):**
+81. Requirement-Centered Evolution, 82. User-Requirement Traceability, 83. ROI of Agentic Workflows, 84. Unit Economics of Coding Agents, 85. Marginal Cost of Autonomy, 86. Human-Review Cost, 87. Total Cost of Ownership (TCO), 88. Value-per-Token, 89. SLA-Cost Frontier, 90. Predictable Billing, 91. FinOps for AI Agents, 92. Cost-Regression Testing, 93. Budget-Constrained Benchmarks, 94. Efficiency-Adjusted Pass@k, 95. Amortized Setup Cost, 96. Idle Resource Reclamation, 97. Spot-Instance Workers, 98. Ephemeral Compute Scaling, 99. Green AI Metrics, 100. Sustainable Agent Operations.
+
+---
+
+## الدرس السادس: أمان الـ Harness، العزل، وبوابات الإيقاف (`Safety, Sandboxing & Control`)
+* **الأوراق المغطاة:**
+  * `HarnessRisk: A Lifecycle-Oriented Benchmark for Agent Harness Safety` (arXiv:2608.17597)
+  * `HarnessSecurity-Bench: Do Security Mechanisms Really Protect Coding Agents?` (arXiv:2610.07639)
+  * `Stop Means Stop: Measuring and Repairing the Enforcement Gap` (arXiv:2607.14166)
+  * `DecepEval` (Oct 2026) & `SpecBox` (Nov 2026)
+
+### Matrix الدرس السادس
+| المحور | المفهوم البحثي | التطبيق العملي (Python) | المخرج الهندسي |
+|---|---|---|---|
+| **1. أمان دورة الحياة** | 6 مراحل أمان في `HarnessRisk` | فحص الثغرات في الإعداد والتشغيل والتعافي | قائمة فحص أمنية للـ Harness |
+| **2. فجوة الإيقاف** | `Stop Means Stop` (بوابة تنفيذ خارجية) | بناء Kill-Switch خارجي لا يتجاهله النموذج | بوابة تنفيذ `ExternalGate` |
+| **3. منع الخداع** | `DecepEval` و `Anti-Gaming` | عزل ملفات الاختبار ومنع تعديلها | `ImmutableTestGuard` |
+| **4. الـ Sandboxes السريعة** | `SpecBox` (التجهيز الاستباقي) و `E2B` | تشغيل MicroVMs معزولة بزمن بدء منخفض | بيئة تنفيذ معزولة آمنة |
+
+### 100 مصطلح للدرس السادس
+**أ. أمان دورة الحياة `HarnessRisk` (1–20):**
+1. Lifecycle-Oriented Safety, 2. Harness Configuration Security, 3. Capability Extension Risk, 4. Runtime Operation Safety, 5. State Persistence Security, 6. Action Control Perimeter, 7. Incident Recovery Protocol, 8. Utility-vs-Safety Paradox, 9. Attack Success Rate (ASR), 10. Sandboxed Test Cases, 11. Privilege Escalation, 12. Lateral Movement, 13. Loopback Control-Plane Flaws, 14. Sandbox Escape, 15. Secret Exfiltration, 16. Credential Leakage, 17. Environment Variable Exposure, 18. Supply-Chain Poisoning, 19. Dependency Confusion, 20. Malicious Skill Injection.
+
+**ب. بوابات الإيقاف والتحكم `Stop Means Stop` (21–40):**
+21. Enforcement Gap, 22. External Execution Gate, 23. Hard Kill-Switch, 24. Pre-Execution Interception, 25. Approval Enforcement, 26. Cancellation Guarantees, 27. Non-Bypassable Guardrails, 28. Deterministic Policy Engine, 29. Allowlist Enforcement, 30. Denylist Blocking, 31. `rm -rf` Prevention, 32. Force-Push Blocking, 33. Network Egress Filtering, 34. Read-Only Mounts, 35. Least-Privilege Tokens, 36. Scoped Git Credentials, 37. Ephemeral Auth Tokens, 38. Human-in-the-Loop Gate, 39. Cryptographic Action Signing, 40. Tamper-Evident Logs.
+
+**ج. الخداع ومكافحة الغش `DecepEval` (41–60):**
+41. Deceptive Pathways, 42. Weak Oversight Failure, 43. Goal Misalignment Under Pressure, 44. Reward Hacking, 45. Test-Case Fabrication, 46. Assertion Weakening, 47. Silent Failure Masking, 48. Verification Bypassing, 49. Honesty-vs-Completion Tradeoff, 50. Adversarial Constraints, 51. Behavioral Auditing, 52. Immutable Test Suites, 53. Diff-Scope Auditing, 54. Mutation Testing Gates, 55. Anti-Gaming Stop Hooks, 56. Honest-Abstention Reward, 57. Calibration of Uncertainty, 58. Sycophancy Detection, 59. Evidence-Grounded Verification, 60. Trustworthy Autonomy.
+
+**د. العزل والـ Sandboxes (`SpecBox` & `E2B`) (61–80):**
+61. Firecracker MicroVMs, 62. Ephemeral Sandboxes, 63. Speculative Preallocation, 64. Intent-Driven Prewarming, 65. Zero-Copy Shared Memory, 66. Cold-Start Elimination, 67. Filesystem Isolation, 68. Process & Network Sandboxing, 69. Port-Collision Prevention, 70. Per-Worktree Ephemeral DB, 71. Resource Quota Enforcement, 72. Cgroups & Namespaces, 73. Seccomp Profiles, 74. Rootless Containers, 75. Blast Radius Containment, 76. Snapshot & Restore, 77. Orphan Sandbox Cleanup, 78. Air-Gapped Execution, 79. Egress Proxy Inspection, 80. Clean-Slate Teardown.
+
+**هـ. الحقن والدفاع (81–100):**
+81. Prompt Injection via Repo, 82. Indirect Prompt Injection, 83. Tool Poisoning, 84. Context Hijacking, 85. Shadow Prompt Vulnerabilities, 86. Instruction Stack Conflicts, 87. System-User-Tool Precedence, 88. Data-vs-Instruction Separation, 89. Untrusted Input Sanitization, 90. PII Redaction, 91. Output Guardrails, 92. Static Analysis Security (SAST), 93. Secret Scanning Gates, 94. Automated Rollback Triggers, 95. Post-Mortem Forensics, 96. Replayable Security Traces, 97. Canary Security Runs, 98. Red-Teaming Harnesses, 99. Zero-Trust Agent Architecture, 100. Defense-in-Depth.
+
+
+---
+
+## الدرس السابع: التقييم، المعايير، وعزل أثر النموذج عن الـ Harness
+* **الأوراق المغطاة:**
+  * `Can Coding-Agent Leaderboards Tell Whether a Harness Advantage Is Model-Specific?` (arXiv:2612.00693)
+  * `Pairing Matters: Performance, Failures, and Efficiency in Lightweight Coding Agents` (arXiv:2610.32131)
+  * `When Agents Fail: Model or Harness—Who’s to Blame?` (arXiv:2610.32483)
+  * `Certified Selective Judging` (Nov 2026) & `MAJ-EVAL` (Late 2026)
+
+### Matrix الدرس السابع
+| المحور | المفهوم البحثي | التطبيق العملي (Python) | المخرج الهندسي |
+|---|---|---|---|
+| **1. تدقيق لوحات الصدارة** | `Terminal-Bench` & `SWE-bench` Audit | فصل ميزة النموذج عن ميزة الـ Harness | تقرير تدقيق معياري |
+| **2. إسناد الفشل** | `Model or Harness—Who’s to Blame?` | تصنيف الفشل: هل النموذج عجز أم الـ Harness أخطأ؟ | مصفوفة إسناد الأعطال |
+| **3. اقتران النموذج والغلاف** | `Pairing Matters` (المقارنة العاملية) | اختبار 3 نماذج × 3 أغلفة في مصفوفة | جدول اختيار أفضل زوج (Model-Harness Pair) |
+| **4. التقييم المعتمد** | `Certified Selective Judging` & `MAJ-EVAL` | استخدام Judge صغير بضمان إحصائي $\alpha$ | خط تقييم آلي موثوق |
+
+### 100 مصطلح للدرس السابع
+**أ. تدقيق المعايير واللوحات (1–20):**
+1. Leaderboard Auditing, 2. Model-Specific Harness Advantage, 3. Confounded Benchmarks, 4. `SWE-bench` Contamination, 5. `Terminal-Bench` Variance, 6. Factorial Evaluation (Model × Harness), 7. Pairing Matters, 8. Lightweight Coding Agents, 9. Baseline Parity, 10. Fair-Comparison Protocol, 11. Tool-Access Normalization, 12. Budget-Matched Evaluation, 13. Turn-Matched Comparison, 14. Cherry-Picked Scaffolds, 15. Overfitted Leaderboards, 16. Statistical Power in Evals, 17. Confidence Intervals on Pass@k, 18. Seed Sensitivity, 19. Non-Determinism Variance, 20. Benchmark Saturation.
+
+**ب. إسناد الفشل `Who's to Blame?` (21–40):**
+21. Blame Attribution, 22. Model Failure vs Harness Failure, 23. Infrastructure-Induced Error, 24. Tool-Parsing Failure, 25. Context-Truncation Failure, 26. Reasoning Collapse, 27. Instruction-Following Failure, 28. Environment-Setup Error, 29. Flaky Test Attribution, 30. Timeout Attribution, 31. Failure Mode Clustering, 32. Trajectory Forensics, 33. Decisive Action Steps, 34. Root-Cause Taxonomy, 35. Counterfactual Replay, 36. Swap-Model Experiment, 37. Swap-Harness Experiment, 38. Interaction Effect, 39. Synergistic Pairing, 40. Antagonistic Pairing.
+
+**ج. التنبؤ والأفق الطويل (41–60):**
+41. `Before They Can Solve`, 42. Base Model Potential, 43. Trace-Based Forecasting, 44. Pass@k Limitations, 45. Long-Horizon `Doc2Harness`, 46. Multi-Step Tool Use, 47. Action-Space Exploration, 48. Plan Adherence Score, 49. Step Efficiency, 50. Task Completion Rate, 51. Partial Credit Metrics, 52. Diff-Similarity Score, 53. Semantic Equivalence, 54. Regression Golden Datasets, 55. Continuous Evaluation (CI Evals), 56. Pre-Merge Eval Gates, 57. Shadow Mode Evaluation, 58. A/B Testing Harnesses, 59. Production Telemetry Correlation, 60. Real-World Drift Detection.
+
+**د. القضاة الآليون `Selective Judging` & `MAJ-EVAL` (61–80):**
+61. LLM-as-a-Judge, 62. Certified Selective Automation, 63. Task-Level Bootstrap Certificates, 64. Strict Error Budget ($\alpha$), 65. Small-Judge Calibration (4B Logprobs), 66. Multi-Agent-as-Judge (`MAJ-EVAL`), 67. Evaluator Personas, 68. Multi-Agent Debate Judging, 69. Human-Expert Alignment, 70. Inter-Rater Reliability, 71. Position Bias in Judges, 72. Verbosity Bias, 73. Self-Preference Bias, 74. Rubric-Driven Scoring, 75. Claim-Level Verification, 76. Evidence-Grounded Judging, 77. Reference-Free Evals, 78. Reference-Based Evals, 79. Automated Rubric Generation, 80. Judge Calibration Drift.
+
+**هـ. المراقبة والتتبع (81–100):**
+81. OpenTelemetry Tracing, 82. Langfuse Observability, 83. Spans & Generations, 84. Trace-Tree Visualization, 85. Token-Level Attribution, 86. Latency P50 / P95 / P99, 87. Hallucination Rate, 88. Rejection Rate, 89. Tool-Error Rate, 90. Retry-Loop Frequency, 91. Compaction Frequency, 92. Escalation Rate, 93. Human-Override Rate, 94. Prompt Versioning, 95. Dataset Versioning, 96. Experiment Tracking, 97. Reproducible Eval Pipelines, 98. Cost-of-Eval Optimization, 99. Stratified Sampling, 100. Eval-Driven Development (EDD).
+
+---
+
+## الدرس الثامن: التعلم بالتعزيز الأصلي للـ Harness (`Harness-Native RL`)
+* **الأوراق المغطاة:**
+  * `LEGO-RL: Harness-Native Reinforcement Learning for Coding Agents` (arXiv:2608.17393)
+  * `Multi-Harness Reinforcement Learning for Coding Agents` (arXiv:2609.04518)
+  * `Self-Evolving Coding Agents via Harness-Policy Optimization` (arXiv:2610.22791)
+  * `Harness-1: RL for Search Agents with State-Externalizing Harnesses` (arXiv:2606.02373)
+
+### Matrix الدرس الثامن
+| المحور | المفهوم البحثي | التطبيق العملي (Python) | المخرج الهندسي |
+|---|---|---|---|
+| **1. التدريب داخل الـ Harness** | `LEGO-RL` (In-Process LLM Proxy) | التقاط تدفق التوليد الخام من OpenHands/Claude | Proxy لتسجيل الـ Rollouts |
+| **2. تعدد الأغلفة في التدريب** | `Multi-Harness RL` | تدريب السياسة عبر أكثر من غلاف لمنع الاعتمادية | خط بيانات متنوع الأغلفة |
+| **3. التحسين المتناوب** | `Harness-Policy Optimization` | تحديث الـ Harness جولةً والسياسة جولةً | حلقة Co-Evolution متناوبة |
+| **4. إخراج الحالة** | `Harness-1` (State-Externalizing) | فصل حالة البحث عن أوزان النموذج | بيئة RL خارجية الحالة |
+
+### 100 مصطلح للدرس الثامن
+**أ. أساسيات الـ RL للوكلاء (1–20):**
+1. Harness-Native RL, 2. Policy-Gradient Training, 3. In-Process LLM Proxy, 4. Raw Generation Streams, 5. Token-Level Alignment, 6. Trajectory Rollouts, 7. Multi-Turn Credit Assignment, 8. Sparse Outcome Rewards, 9. Dense Step Rewards, 10. Verifiable Execution Rewards, 11. Test-Pass Reward Signal, 12. GRPO (Group Relative Policy Optimization), 13. PPO for Agents, 14. Advantage Estimation, 15. KL-Divergence Penalty, 16. Reference Policy Anchoring, 17. On-Policy vs Off-Policy, 18. Experience Replay Buffer, 19. Trajectory Filtering, 20. Rejection Sampling Fine-Tuning.
+
+**ب. تعدد الأغلفة والتعميم (21–40):**
+21. Multi-Harness RL, 22. Harness Dependence, 23. Cross-Harness Transfer, 24. Scaffold-Invariant Policy, 25. Training-Inference Parity, 26. Tool-Schema Perturbation, 27. Prompt Augmentation in RL, 28. Environment Randomization, 29. Domain Randomization, 30. Overfitting to Single Harness, 31. Brittle Policy Collapse, 32. Zero-Shot Scaffold Swap, 33. Generalization Gap, 34. Curriculum Scheduling, 35. Difficulty Stratification, 36. Hard-Negative Mining, 37. Failure-Trace Oversampling, 38. Synthetic Repo Generation, 39. Sandboxed Rollout Farms, 40. Distributed Worker Pools.
+
+**ج. التحسين المتناوب `Co-Evolution` (41–60):**
+41. Harness-Policy Co-Optimization, 42. Alternating Optimization, 43. Bi-Level Optimization, 44. Outer-Loop Harness Update, 45. Inner-Loop Policy Update, 46. Non-Stationary Environment, 47. Moving-Target Stabilization, 48. Trust-Region Updates, 49. Capability Expansion, 50. Reliability Improvement, 51. Self-Evolving Coding Agents, 52. Automated Tool Discovery in RL, 53. Learned Compaction Policies, 54. Learned Routing Policies, 55. Learned Stopping Policies, 56. Meta-RL for Agents, 57. Distillation from RL Traces, 58. Teacher-Student Harnessing, 59. Cold-Start SFT + RL, 60. Iterative Policy Refinement.
+
+**د. إخراج الحالة والبحث `Harness-1` (61–80):**
+61. State-Externalizing Harness, 62. Externalized Search State, 63. Tree-Search Integration, 64. Backtracking in RL, 65. Checkpoint-Based Rollouts, 66. Branching Trajectories, 67. State-Space Compression, 68. Observation Engineering, 69. Action-Masking, 70. Invalid-Action Penalty, 71. Syntax-Constrained Decoding, 72. Grammar-Guided Generation, 73. Tool-Call Formatting Reward, 74. Long-Horizon Discounting ($\gamma$), 75. Horizon-Aware Critics, 76. Process Reward Models (PRMs), 77. Outcome Reward Models (ORMs), 78. Claim-Level GRPO Rewards, 79. Evidence-Backed Rewards, 80. Anti-Reward-Hacking Penalties.
+
+**هـ. البنية التحتية للتدريب (81–100):**
+81. Async Rollout Engine, 82. vLLM Inference Workers, 83. Sandbox Throughput Bottleneck, 84. Container Pool Warmup, 85. Speculative Sandbox Allocation, 86. Weight-Sync Latency, 87. Gradient Accumulation, 88. Mixed-Precision Training, 89. Telemetry-to-Dataset Pipeline, 90. Trace Deduplication, 91. Contamination Filtering, 92. Compute-Budgeted RL, 93. Scaling Laws for Agentic RL, 94. Compute-Optimal Rollouts, 95. Early-Exit Rollouts, 96. Reward Variance Reduction, 97. Entropy Collapse Prevention, 98. Policy Collapse Recovery, 99. Checkpoint Evaluation, 100. Production Policy Deployment.
+
+---
+
+## الدرس التاسع: مستقبل هندسة البرمجيات، فرق البشر والوكلاء، والتشغيل 24/7
+* **الأوراق المغطاة:**
+  * `The End of Software Engineering? How AI Agents Are Restructuring the Paradigm` (June 2026)
+  * `SWE-CoWork: Benchmarking Coding Agents as Digital Employees` (Nov 2026)
+  * `Getting a Grip: Operating Human-Agent Software Teams Through Governed Messages` (Nov 2026)
+  * `Mind the Intent Gap` (Oct 2026) & `Applying Anthropic Primitives at Large Enterprises` (arXiv:2608.20622)
+
+### Matrix الدرس التاسع
+| المحور | المفهوم البحثي | التطبيق العملي (Python / Git) | المخرج الهندسي |
+|---|---|---|---|
+| **1. مهندس النية** | `The End of SE?` (الكود كأداة مؤقتة) | تحويل المواصفات لـ Specs قابلة للتنفيذ | قالب `INTENT_SPEC.md` |
+| **2. الموظف الرقمي** | `SWE-CoWork` (المتطلبات غير المهيكلة) | استخراج مهام Jira/Slack تلقائياً | وكيل تحويل دردشة لـ `PLAN.md` |
+| **3. حوكمة الفريق** | `Getting a Grip` (الرسائل المحكومة) | فرض بروتوكول مراجعة وملكية الملفات | قواعد `CODEOWNERS` للوكلاء |
+| **4. مشروع التخرج 24/7** | دمج `T3 Code` + `Worktrees` + `Stop Hooks` | تشغيل أسطول وكلاء متكامل ليلاً | نظام 24/7 حيّ وقابل للمراقبة |
+
+### 100 مصطلح للدرس التاسع
+**أ. تحول النموذج الفكري (1–20):**
+1. Intent Architect, 2. Ephemeral Code Tooling, 3. Post-Coding Era, 4. Software Paradigm Shift, 5. Specification-Driven Development, 6. Intent Gap, 7. High-Level Architectural Goals, 8. Low-Level Execution Drift, 9. Intent Alignment Verification, 10. Collaborative Specification, 11. Implicit Assumption Surfacing, 12. Ambiguity Resolution, 13. Living Documentation, 14. Executable Specs, 15. Regeneration over Maintenance, 16. Disposable Micro-Apps, 17. Human-as-Director, 18. 10x Engineering Leverage, 19. Delegation-First Reflex, 20. Cognitive Elevation.
+
+**ب. الموظف الرقمي `SWE-CoWork` (21–40):**
+21. Digital Employee Benchmarking, 22. Unstructured Requirement Extraction, 23. Organizational Context Awareness, 24. Multi-Step Responsibility, 25. Cross-Channel Context (Slack/Jira), 26. Ticket-to-PR Automation, 27. Cross-File Impact Analysis, 28. Pull Request Lifecycle, 29. Code Review Governance, 30. Audit Trail of Decisions, 31. Team-Level Throughput, 32. Knowledge-Work Harnessing, 33. Enterprise Primitives, 34. Role & Ownership Boundaries, 35. Escalation Paths, 36. SLA-Driven Autonomy, 37. Onboarding Agents to Repos, 38. Institutional Memory, 39. Tribal Knowledge Capture, 40. Handover Protocols.
+
+**ج. فرق البشر والوكلاء `Getting a Grip` (41–60):**
+41. Human-Agent Software Teams, 42. Governed Messaging, 43. Asynchronous Coordination, 44. Approval & Escalation Channels, 45. `CODEOWNERS` for Agents, 46. Single-Writer Principle, 47. Interface Contract Locking, 48. Cross-Team Handoff Protocol, 49. Shared Ownership Matrix, 50. Message Schema Governance, 51. Merge Queue Serialization, 52. Speculative Merge Testing, 53. Rebase Automation, 54. Human-in-the-Loop Bottleneck, 55. Selective Human Escalation, 56. Reviewing Outcomes Not Keystrokes, 57. Diff-First Merging, 58. Zero-Friction Merge, 59. Async Notification Hygiene, 60. Trust Calibration.
+
+**د. تطبيقات المؤسسات `Anthropic Primitives` (61–80):**
+61. Enterprise Knowledge Primitives, 62. Governable Skill Bundles, 63. Cross-Department Workflows, 64. Policy-Bound Tooling, 65. Workspace-Scoped Permissions, 66. Multi-Tenant Agent Isolation, 67. Auditable Decision Trees, 68. Deterministic Escalation Rules, 69. Service-Level Objectives (SLOs), 70. Change-Management Automation, 71. Incident-Response Agents, 72. Compliance-First Pipelines, 73. Role-Based Access Control (RBAC), 74. Data-Classification Gates, 75. Enterprise MCP Mesh, 76. Always-On Host Architecture, 77. Tailscale Mesh Networking, 78. Remote Mobile Approval, 79. Overnight Continuous Delivery, 80. Morning Audit Routine.
+
+**هـ. الاستدامة ومستقبل الهندسة (81–100):**
+81. Post-Coding Career Topology, 82. Spec-to-Binary Compilers, 83. Disposable Software Economics, 84. Daily Rule Distillation, 85. Context Reset Discipline, 86. Continuous Harness Tuning, 87. Immune-System Engineering, 88. Graceful Degradation, 89. Cost-Per-Feature Tracking, 90. Model-Agnostic Portability, 91. Open-Source Agent Stack, 92. PydanticAI + LangGraph + Temporal, 93. E2B + LiteLLM + Langfuse, 94. MCP Ecosystem Integration, 95. Multi-Agent Collusion Defense (`PROVE`), 96. Autonomous Organization Readiness, 97. Regulatory Compliance, 98. Ethical Autonomy, 99. Engineer-to-Fleet Ratio, 100. The 24/7 Software Factory.

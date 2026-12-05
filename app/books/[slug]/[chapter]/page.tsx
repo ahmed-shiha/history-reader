@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import type { Metadata } from 'next'
 import remarkMath from 'remark-math'
+import remarkGfm from 'remark-gfm'
 import rehypeKatex from 'rehype-katex'
 import ChapterClient from './ChapterClient'
 import Why12Table        from '@/components/viz/Why12Table'
@@ -83,8 +84,8 @@ export default async function ChapterPage({ params }: PageProps) {
         components={MDX_COMPONENTS}
         options={{
           mdxOptions: {
-            format: ['ai-concepts', 'physics-concepts', 'arabic-concepts', 'arabic-spiral', 'euphemisms-kilito', 'brain-kilito', 'mockingbird-kilito', 'kilito-ai', 'maqalat', 'balagha-wadiha', 'production-ai', 'shatharat-fawaid', 'ai-engineering-huyen'].includes(params.slug) ? 'md' : 'mdx',
-            remarkPlugins: [remarkMath],
+            format: ['ai-concepts', 'physics-concepts', 'arabic-concepts', 'arabic-spiral', 'euphemisms-kilito', 'brain-kilito', 'mockingbird-kilito', 'kilito-ai', 'maqalat', 'balagha-wadiha', 'production-ai', 'shatharat-fawaid', 'ai-engineering-huyen', 'agentic-harness-course'].includes(params.slug) ? 'md' : 'mdx',
+            remarkPlugins: params.slug === 'agentic-harness-course' ? [remarkMath, remarkGfm] : [remarkMath],
             rehypePlugins: [rehypeKatex],
           },
         }}

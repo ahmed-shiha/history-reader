@@ -93,6 +93,20 @@ body {
 .article-prose table {
   @apply text-sm;
 }
+/* Markdown tables scroll sideways instead of widening the page */
+.article-prose > table {
+  display: block;
+  overflow-x: auto;
+  @apply my-6 leading-relaxed;
+}
+.article-prose > table th,
+.article-prose > table td {
+  @apply border border-rule px-3 py-2 text-right align-top;
+  min-width: 8rem;
+}
+.article-prose > table th {
+  @apply bg-surface font-bold;
+}
 
 /* Drop-cap on first paragraph after each h2 */
 .article-prose h2 + p::first-letter {
