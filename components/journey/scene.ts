@@ -4,6 +4,7 @@ import * as THREE from 'three'
 
 export interface SceneState {
   wasting: boolean
+  pace: number // current speed as a share of the daily maximum, 0–1
   hour: number // local time, 0–24
   ghostAheadMin: number | null // yesterday's self, in productive minutes ahead of me
   gateAheadMin: number // goal gate; negative once passed
@@ -225,6 +226,25 @@ export function createScene(container: HTMLElement) {
     return l
   })
 
+  // Flame behind the ball while it accelerates; brake smoke while it slows down
+  const flame = new THREE.Group()
+  const flameParts = [['#ff5a1f', 0.75, 2.6], ['#ffb703', 0.52, 1.9], ['#fff3a0', 0.28, 1.2]] as const
+  flameParts.forEach(([color, radius, length]) => {
+    const cone = mesh(new THREE.ConeGeometry(radius, length, 16), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.88 }))
+    cone.rotation.z = -Math.PI / 2 // tip points backwards
+    cone.position.x = length / 2
+    flame.add(cone)
+  })
+  flame.position.set(0.8, 1.3, -0.25)
+  scene.add(flame)
+
+  const smokeGeo = new THREE.SphereGeometry(0.34, 10, 8)
+  const smoke = Array.from({ length: 14 }, () => {
+    const puffMesh = mesh(smokeGeo, new THREE.MeshBasicMaterial({ color: '#5b5f6e', transparent: true, depthWrite: false }))
+    scene.add(puffMesh)
+    return puffMesh
+  })
+
   // ── Confetti ───────────────────────────────────────────────────
   const confettiGeo = new THREE.PlaneGeometry(0.18, 0.28)
   const confetti = Array.from({ length: 90 }, (_, i) => {
@@ -239,8 +259,11 @@ export function createScene(container: HTMLElement) {
   let confettiTime = 0
 
   // ── State and animation ────────────────────────────────────────
-  let state: SceneState = { wasting: false, hour: 12, ghostAheadMin: null, gateAheadMin: 999, houses: 0 }
-  let speed = 9
+  let state: SceneState = { wasting: false, pace: 0, hour: 12, ghostAheadMin: null, gateAheadMin: 999, houses: 0 }
+  let speed = 3
+  let stride = 0
+  let thrust = 0 // eases towards 1 when speeding up
+  let brake = 0 // eases towards 1 when slowing down
   let time = 0
   let frame = 0
   let last = performance.now()
@@ -289,9 +312,35 @@ export function createScene(container: HTMLElement) {
     last = now
     time += dt
     const { wasting } = state
-    // Momentum: crawls in the mud, builds back up when productive
-    const target = reduced ? 0 : wasting ? 0.7 : 9
-    speed += (target - speed) * Math.min(1, dt * (wasting ? 2.5 : 0.8))
+    // Ramp at a steady rate so the speeding up and slowing down can be watched.
+    // Braking is faster than accelerating, like the equation.
+    const target = reduced ? 0 : wasting ? 0.4 + state.pace * 2 : 6 + state.pace * 18
+    speed = wasting ? Math.max(target, speed - 2.2 * dt) : Math.min(target, speed + 1.1 * dt)
+    // Waste always reads as braking; production always reads as pushing forward
+    thrust += ((wasting || reduced ? 0 : 1) - thrust) * Math.min(1, dt * 2)
+    brake += ((wasting && !reduced ? 1 : 0) - brake) * Math.min(1, dt * 2)
+    stride += speed * dt
+    const fast = Math.min(1, speed / 20)
+
+    const flicker = 1 + Math.sin(time * 37) * 0.1 + Math.sin(time * 23) * 0.07
+    flame.scale.set(Math.max(0.01, thrust * (0.35 + fast * 1.5) * flicker), Math.max(0.01, thrust * (0.55 + fast * 0.5)), thrust)
+    flame.visible = thrust > 0.05
+
+    smoke.forEach((puffMesh, i) => {
+      const age = (time * 1.1 + i / smoke.length) % 1
+      // Thrown forward from the skidding shoes, then rising
+      puffMesh.position.set(-0.7 - age * 3.2, 0.25 + age * (1 + (i % 3) * 0.5), ((i % 5) - 2) * 0.35)
+      puffMesh.scale.setScalar(0.4 + age * 1.5)
+      ;(puffMesh.material as THREE.MeshBasicMaterial).opacity = brake * (1 - age) * 0.75
+      puffMesh.visible = brake > 0.05
+    })
+
+    // Wider view at high speed
+    const fov = 40 + fast * 12
+    if (Math.abs(camera.fov - fov) > 0.05) {
+      camera.fov = fov
+      camera.updateProjectionMatrix()
+    }
 
     for (const o of scrolling) {
       o.position.x += speed * dt
@@ -305,12 +354,13 @@ export function createScene(container: HTMLElement) {
     rolling.rotation.z += speed * dt
     const bounce = wasting ? 0 : Math.abs(Math.sin(time * 9)) * 0.14 * Math.min(1, speed / 6)
     body.position.y = (wasting ? 1.08 : 1.38) + bounce
-    body.rotation.z = wasting ? Math.sin(time * 2.2) * 0.14 : 0.07
+    // Leans into the run, rocks back when braking
+    body.rotation.z = thrust * (0.08 + fast * 0.32) - brake * (0.36 + Math.sin(time * 14) * 0.05)
     body.scale.set(wasting ? 1.07 : 1, wasting ? 0.9 : 1, 1)
     bodyMat.color.lerp(new THREE.Color(wasting ? '#8a8fa6' : '#2f7bff'), Math.min(1, dt * 3))
     shoes.forEach((shoe, i) => {
-      const phase = time * speed * 1.5 + i * Math.PI
-      shoe.position.x = wasting ? (i ? 0.35 : -0.35) : Math.cos(phase) * 0.75
+      const phase = stride * 1.5 + i * Math.PI
+      shoe.position.x = wasting ? (i ? -0.55 : -1) : Math.cos(phase) * 0.75
       shoe.position.y = wasting ? 0.2 : 0.24 + Math.max(0, Math.sin(phase)) * 0.45
     })
     const blink = time % 3.6 < 0.12 ? 0.12 : 1
@@ -330,8 +380,9 @@ export function createScene(container: HTMLElement) {
     gate.position.x = gateX
     gate.visible = Math.abs(gateX) < 28
 
-    lineMat.opacity = Math.max(0, (speed - 6) / 3) * 0.7
+    lineMat.opacity = thrust * Math.min(1, fast * 1.4) * 0.85
     lines.forEach((l) => {
+      l.scale.x = 0.4 + fast * 2.2
       l.position.x += speed * 1.6 * dt
       if (l.position.x > 12) l.position.x = 1.6
     })

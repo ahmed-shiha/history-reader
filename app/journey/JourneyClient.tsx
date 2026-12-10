@@ -5,6 +5,8 @@ import {
   setGoal, startOfDay, startWasting, stopWasting, sync, type JourneyData,
 } from '@/lib/journey'
 import type { createScene } from '@/components/journey/scene'
+import SpeedPanel from '@/components/journey/SpeedPanel'
+import { MAX_SPEED, speedCurve } from '@/lib/speed'
 
 const ar = (n: number) => n.toLocaleString('ar-EG', { useGrouping: false })
 
@@ -13,6 +15,14 @@ function duration(min: number) {
   const h = Math.floor(total / 60)
   const m = total % 60
   return `${ar(h)}:${m < 10 ? ar(0) : ''}${ar(m)}`
+}
+
+const two = (n: number) => (n < 10 ? ar(0) : '') + ar(n)
+
+// With seconds, so the counters visibly tick
+function ticking(min: number) {
+  const s = Math.max(0, Math.floor(min * 60))
+  return `${ar(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`
 }
 
 const clock = (t: number) => new Date(t).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' })
@@ -87,10 +97,13 @@ export default function JourneyClient() {
   const goalReached = today ? today.productiveMin >= today.goalMin : false
   const overBudget = today ? today.wastedMin > today.budgetMin : false
 
+  const curve = data && today ? speedCurve(data.periods, today.start, now) : null
+
   useEffect(() => {
-    if (!today || !past) return
+    if (!today || !past || !curve) return
     scene.current?.update({
       wasting,
+      pace: curve.speed / MAX_SPEED,
       hour: today.elapsedMin / 60,
       ghostAheadMin: ghostDelta,
       gateAheadMin: today.goalMin - today.productiveMin,
@@ -103,7 +116,7 @@ export default function JourneyClient() {
     if (!goalReached) celebrated.current = false
   })
 
-  if (!data || !today || !past) {
+  if (!data || !today || !past || !curve) {
     return <div className="max-w-3xl mx-auto px-4 py-20 text-center text-ink-lt">جارٍ تجهيز الطريق…</div>
   }
 
@@ -134,7 +147,7 @@ export default function JourneyClient() {
   }
 
   const message = wasting
-    ? `بقالك ${duration((now - Date.parse(open!.started_at)) / 60000)} في الطين. قوم!`
+    ? `بقالك ${ticking((now - Date.parse(open!.started_at)) / 60000)} في الطين. قوم!`
     : goalReached
       ? 'عدّيت خط النهاية! يوم يتحسب لك 🎉'
       : overBudget
@@ -163,8 +176,19 @@ export default function JourneyClient() {
             </span>
           )}
         </div>
+        <div className={`absolute bottom-3 left-3 flex items-center gap-2 rounded-2xl px-3 py-1.5 text-white shadow-lg pointer-events-none ${wasting ? 'bg-rose-600' : 'bg-emerald-600'}`}>
+          <span className={`text-2xl leading-none ${curve.speed > 0 || !wasting ? 'animate-bounce' : ''}`} aria-hidden="true">
+            {!wasting ? '⏫' : curve.speed > 0 ? '⏬' : '⏹️'}
+          </span>
+          <span className="leading-tight">
+            <span className="block text-[11px]">{!wasting ? 'بتتسارع' : curve.speed > 0 ? 'بتتباطأ' : 'واقف'}</span>
+            <span className="block text-xl font-extrabold tabular-nums">
+              {curve.speed.toLocaleString('ar-EG', { useGrouping: false, minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            </span>
+          </span>
+        </div>
         {ghostDelta !== null && (
-          <p className="absolute bottom-3 right-3 rounded-full bg-slate-900/70 text-white text-xs px-3 py-1 pointer-events-none">
+          <p className="absolute bottom-3 right-3 max-w-[55%] rounded-full bg-slate-900/70 text-white text-xs px-3 py-1 pointer-events-none">
             👻 {Math.abs(ghostDelta) < 1 ? 'إنت وإنت امبارح راس براس' : ghostDelta > 0
               ? `إنت امبارح سابقك بـ ${duration(ghostDelta)}`
               : `سابق نفسك امبارح بـ ${duration(-ghostDelta)}`}
@@ -182,20 +206,28 @@ export default function JourneyClient() {
         {wasting ? '🚀 رجعت للإنتاجية' : '🐌 أنا بضيّع وقتي دلوقتي'}
       </button>
 
+      <SpeedPanel
+        segments={curve.segments}
+        speed={curve.speed}
+        wasting={wasting}
+        dayStart={today.start}
+        dayEnd={addDays(today.start, 1)}
+      />
+
       <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
         <div className={card}>
           <p className="text-xs text-ink-lt">{left >= 0 ? 'فاضل من رصيد التضييع' : 'زيادة عن الرصيد'}</p>
-          <p className={`text-2xl font-extrabold ${left < 0 ? 'text-rose-600' : left < today.budgetMin * 0.25 ? 'text-amber-600' : 'text-emerald-600'}`}>
-            {duration(Math.abs(left))}
+          <p className={`text-lg sm:text-2xl font-extrabold tabular-nums ${left < 0 ? 'text-rose-600' : left < today.budgetMin * 0.25 ? 'text-amber-600' : 'text-emerald-600'}`}>
+            {ticking(Math.abs(left))}
           </p>
         </div>
         <div className={card}>
           <p className="text-xs text-ink-lt">ضيّعت النهارده</p>
-          <p className="text-2xl font-extrabold text-ink">{duration(today.wastedMin)}</p>
+          <p className="text-lg sm:text-2xl font-extrabold tabular-nums text-ink">{ticking(today.wastedMin)}</p>
         </div>
         <div className={card}>
           <p className="text-xs text-ink-lt">إنتاجيتك لحد دلوقتي</p>
-          <p className="text-2xl font-extrabold text-ink">{ar(Math.floor(percentNow))}٪</p>
+          <p className="text-lg sm:text-2xl font-extrabold tabular-nums text-ink">{ar(Math.floor(percentNow))}٪</p>
         </div>
       </div>
 
