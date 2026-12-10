@@ -113,3 +113,28 @@ CREATE TABLE IF NOT EXISTS reading_positions (
 ALTER TABLE reading_positions ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Allow all" ON reading_positions FOR ALL USING (true) WITH CHECK (true);
+
+-- ============================================================
+-- Journey: wasted-time periods and the daily goal
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS waste_periods (
+  id         UUID        PRIMARY KEY,
+  started_at TIMESTAMPTZ NOT NULL,
+  ended_at   TIMESTAMPTZ,
+  deleted    BOOLEAN     NOT NULL DEFAULT FALSE,
+  updated_at TIMESTAMPTZ NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS journey_settings (
+  id             INTEGER     PRIMARY KEY CHECK (id = 1),
+  goal_pct       INTEGER     NOT NULL CHECK (goal_pct BETWEEN 1 AND 100),
+  tracking_since TIMESTAMPTZ NOT NULL,
+  updated_at     TIMESTAMPTZ NOT NULL
+);
+
+ALTER TABLE waste_periods ENABLE ROW LEVEL SECURITY;
+ALTER TABLE journey_settings ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Allow all" ON waste_periods FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Allow all" ON journey_settings FOR ALL USING (true) WITH CHECK (true);

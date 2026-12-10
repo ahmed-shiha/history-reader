@@ -41,9 +41,16 @@ export default function RootLayout({
               href="/"
               className="text-sm sm:text-lg font-bold text-ink hover:text-greek transition-colors whitespace-nowrap"
             >
-              مكتبة القراءة
+              <span className="hidden sm:inline">مكتبة القراءة</span>
+              <span className="sm:hidden" aria-label="الرئيسية">📚</span>
             </Link>
             <div className="flex items-center gap-1">
+              <Link
+                href="/journey"
+                className="text-xs sm:text-sm font-bold text-greek px-1.5 sm:px-3 py-1.5 rounded-md hover:bg-greek-light whitespace-nowrap"
+              >
+                🏃 رحلتي
+              </Link>
               <Link
                 href="/books"
                 className="text-xs sm:text-sm text-ink-mid hover:text-greek transition-colors px-1.5 sm:px-3 py-1.5 rounded-md hover:bg-greek-light"
