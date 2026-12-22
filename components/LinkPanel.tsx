@@ -1,6 +1,19 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+// Text of the clause that precedes the link (the claim the footnote supports).
+function quoteBefore(a: HTMLElement): string {
+  const block = a.closest('p, li, blockquote, h1, h2, h3, div') as HTMLElement | null
+  if (!block) return ''
+  const r = document.createRange()
+  r.setStart(block, 0)
+  r.setEndBefore(a)
+  const t = r.toString().replace(/\s+/g, ' ').trim()
+  const clauses = t.split(/[.؟!]\s/)
+  const last = clauses[clauses.length - 1] || t
+  return last.split(' ').slice(-40).join(' ')
+}
+
 // Intercepts clicks on external links inside the article and shows the target
 // in a centered panel (iframe) instead of leaving the page.
 export default function LinkPanel({
@@ -10,6 +23,7 @@ export default function LinkPanel({
 }) {
   const [url, setUrl] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [match, setMatch] = useState<{ text: string; score: number } | null>(null)
 
   useEffect(() => {
     const el = containerRef.current
@@ -29,7 +43,21 @@ export default function LinkPanel({
       e.preventDefault()
       e.stopPropagation()
       setLoading(true)
-      setUrl(u.href)
+      setMatch(null)
+      const target = u.href.split('#')[0]
+      setUrl(target)
+      const ctx = quoteBefore(a)
+      if (u.hostname === 'shamela.ws' && ctx) {
+        fetch(`/api/shamela-locate?url=${encodeURIComponent(target)}&q=${encodeURIComponent(ctx)}`)
+          .then((r) => r.json())
+          .then((d) => {
+            if (d.anchor) {
+              setUrl(`${target}#${d.anchor}`)
+              setMatch({ text: d.text, score: d.score })
+            }
+          })
+          .catch(() => {})
+      }
     }
     el.addEventListener('click', onClick, true)
     return () => el.removeEventListener('click', onClick, true)
@@ -84,6 +112,11 @@ export default function LinkPanel({
             ✕
           </button>
         </div>
+        {match && (
+          <div className="px-3 py-2 text-xs leading-relaxed border-b border-rule bg-yellow-50 text-ink-mid max-h-20 overflow-y-auto">
+            <b>الفقرة المطابقة:</b> {match.text}
+          </div>
+        )}
         <div className="relative flex-1">
           {loading && (
             <div className="absolute inset-0 flex items-center justify-center text-ink-lt text-sm">
@@ -91,6 +124,7 @@ export default function LinkPanel({
             </div>
           )}
           <iframe
+            key={url}
             src={url}
             title={host}
             className="w-full h-full border-0 bg-white"
