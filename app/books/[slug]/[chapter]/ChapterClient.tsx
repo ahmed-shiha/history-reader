@@ -10,6 +10,7 @@ import NoteModal from '@/components/NoteModal'
 import ArticleHighlighter from '@/components/ArticleHighlighter'
 import NotesSidebar from '@/components/NotesSidebar'
 import FreehandUnderline from '@/components/FreehandUnderline'
+import LinkPanel from '@/components/LinkPanel'
 
 interface ChapterClientProps {
   bookSlug: string
@@ -213,6 +214,7 @@ export default function ChapterClient({
             <div ref={contentRef} className="article-prose" dir="rtl">
               {children}
             </div>
+            <LinkPanel containerRef={contentRef} />
             <FreehandUnderline pageKey={noteKey} pageTitle={meta.title} contentRef={contentRef} />
             {/* Read mark — click anywhere in the text to set */}
             {markerPct !== null && (
