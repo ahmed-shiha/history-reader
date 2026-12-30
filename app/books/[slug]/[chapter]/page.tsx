@@ -85,7 +85,7 @@ export default async function ChapterPage({ params }: PageProps) {
         options={{
           mdxOptions: {
             format: ['ai-concepts', 'physics-concepts', 'arabic-concepts', 'arabic-spiral', 'euphemisms-kilito', 'brain-kilito', 'mockingbird-kilito', 'kilito-ai', 'maqalat', 'balagha-wadiha', 'production-ai', 'shatharat-fawaid', 'ai-engineering-huyen', 'agentic-harness-course'].includes(params.slug) ? 'md' : 'mdx',
-            remarkPlugins: ['agentic-harness-course', 'rawhaniyyat-lataif'].includes(params.slug) ? [remarkMath, remarkGfm] : [remarkMath],
+            remarkPlugins: ['agentic-harness-course', 'rawhaniyyat-lataif', 'lux-explained'].includes(params.slug) ? [remarkMath, remarkGfm] : [remarkMath],
             rehypePlugins: [rehypeKatex],
           },
         }}
