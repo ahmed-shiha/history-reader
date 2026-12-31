@@ -52,6 +52,12 @@ body {
 }
 
 /* ─── Article prose ─── */
+.article-prose {
+  overflow-wrap: anywhere;
+}
+.article-prose a {
+  word-break: break-all;
+}
 .article-prose h2 {
   @apply text-xl font-bold mt-16 mb-4 pb-3 border-b border-rule text-ink;
   font-weight: 800;
